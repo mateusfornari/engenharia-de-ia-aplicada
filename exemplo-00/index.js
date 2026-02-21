@@ -1,4 +1,4 @@
-import tf, { train } from '@tensorflow/tfjs-node'
+import tf from '@tensorflow/tfjs-node'
 
 async function trainModel(xs, ys) {
     const model = tf.sequential();
@@ -28,7 +28,7 @@ async function trainModel(xs, ys) {
 }
 
 async function predict(model, pessoa){
-    const tensorPessoa = tf.tensor2d(tensorPessoaNormalizado);
+    const tensorPessoa = tf.tensor2d(pessoa);
     const prediction = model.predict(tensorPessoa);
     const predArray = await prediction.array();
     console.log(predArray);
